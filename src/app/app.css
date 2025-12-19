@@ -1,0 +1,13 @@
+.title span{
+    font-size: 3.5rem;
+    font-weight: 300;
+    text-align: center;
+    width: 90%;
+}
+
+.title{
+    margin-top: 50px;
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}

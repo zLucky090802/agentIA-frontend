@@ -1,0 +1,33 @@
+<div style="font-family: system-ui; padding: 24px; max-width: 720px;">
+    <h2>Mic → Node:3001 → Playback</h2>
+  
+    <div style="display:flex; gap:12px; align-items:center;">
+      <button (click)="facade.toggleMic()" [disabled]="facade.busy()"
+        style="padding: 10px 14px; border-radius: 10px; border: 1px solid #ccc;">
+        {{ facade.micOn() ? 'Stop microphone' : 'Start microphone' }}
+      </button>
+  
+      @if (facade.botSpeaking()) {
+        <button (click)="facade.stopBotAudio()"
+          style="padding: 10px 14px; border-radius: 10px; border: 1px solid #e53935; color:#e53935; background:#fff;">
+          Stop (bot)
+        </button>
+  
+        <span style="color:#e53935; font-weight:600;">
+          Bot speaking…
+        </span>
+      }
+    </div>
+  
+    <div style="margin-top: 14px;">
+      <div><b>Status:</b> {{ facade.status() }}</div>
+      <div style="opacity:.7"><b>WS:</b> {{ facade.connected() ? 'connected' : 'disconnected' }}</div>
+  
+      <div style="margin-top: 8px;"><b>Level:</b> {{ facade.level() }}</div>
+  
+      <div style="height: 10px; background: #eee; border-radius: 999px; overflow: hidden; margin-top: 6px;">
+        <div [style.width.%]="facade.level()" style="height: 100%; background: #4caf50;"></div>
+      </div>
+    </div>
+  </div>
+  
